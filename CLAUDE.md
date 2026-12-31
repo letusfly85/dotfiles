@@ -12,20 +12,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `wezterm.lua`: Wezterm ターミナルエミュレータの設定（宇宙火星風テーマ）
 - `vimrc`: Vim エディタの設定
 - `base_aliases`: シェルエイリアスの定義
+- `.tmux.conf`: tmux の設定
+- `atuin.toml`: atuin（シェル履歴管理）の設定
+- `.myclirc`: mycli の設定
 
 ## セットアップコマンド
 
 ### 基本的なシンボリックリンクの作成
 
 ```bash
-# Zsh
-sudo ln -s $PWD/.zshrc $HOME/.zshrc
+# Zsh（エイリアスは .zshrc から ~/.aliases として読み込む）
+ln -s $PWD/.zshrc $HOME/.zshrc
+ln -s $PWD/base_aliases $HOME/.aliases
 
 # tmux
-sudo ln -s $PWD/.tmux.conf $HOME/.tmux.conf
+ln -s $PWD/.tmux.conf $HOME/.tmux.conf
+
+# Vim
+ln -s $PWD/vimrc $HOME/.vimrc
 
 # Wezterm
-ln -s $PWD/wezterm.lua $HOME/.wezterm.lua
+mkdir -p $HOME/.config/wezterm
+ln -s $PWD/wezterm.lua $HOME/.config/wezterm/wezterm.lua
+
+# atuin
+mkdir -p $HOME/.config/atuin
+ln -s $PWD/atuin.toml $HOME/.config/atuin/config.toml
+
+# mycli
+ln -s $PWD/.myclirc $HOME/.myclirc
 ```
 
 ### Rust クレートのインストール
@@ -35,14 +50,12 @@ ln -s $PWD/wezterm.lua $HOME/.wezterm.lua
 ```
 
 以下のツールがインストールされます：
-- exa（ls の代替）
 - bat（cat の代替）
 - jaq（jq の代替）
 - atuin（履歴管理）
 - just（タスクランナー）
 - cargo-generate
 - cargo-pretty-build（cargo pretty：ビルド/テストの進捗表示）
-- hurl（HTTPクライアント）
 
 ### 外部ライブラリのインストール
 
@@ -54,12 +67,16 @@ ln -s $PWD/wezterm.lua $HOME/.wezterm.lua
 - Scala CLI
 - AWS EKS CLI (eksctl)
 - Helm
-- kustomize
 - Stripe CLI
 - PostgreSQL クライアント
-- tflint
 - Shell 開発ツール（shellcheck、shfmt）
-- MeCab（形態素解析）
+- データベース CLI（mycli、pgcli）
+- zoxide（cd の代替）
+- fzf（あいまい検索）
+- eza（ls の代替、`ll` エイリアスで使用）
+- ripgrep（grep の代替）
+- lazygit（git の TUI）
+- yazi（ファイルマネージャ）
 
 ### bun のインストール
 
@@ -83,7 +100,6 @@ bun（JavaScript/TypeScript ランタイム）がインストールされます�
 ### ターミナル設定
 - Wezterm で宇宙火星風ファンタジーサイバーパンクテーマを実装
 - Cica フォントの使用
-- 背景画像とグラデーションの組み合わせ
 
 ## 重要なパス設定
 

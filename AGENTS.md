@@ -1,11 +1,11 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-This repository manages personal development environment dotfiles and setup scripts. Core shell/editor configs live at the root: `.zshrc`, `.tmux.conf`, `vimrc`, `wezterm.lua`, and `base_aliases`. Installer scripts (`install-crate.sh`, `install-libraries.sh`, `install-bun.sh`, `install-flutter.sh`) automate tool bootstrapping. Supporting docs are in `docs/` (notably `docs/commit-guideline.md`). Visual assets for terminal themes are stored as `*.png` and `iterm2.itermcolors`.
+This repository manages personal development environment dotfiles and setup scripts. Core shell/editor configs live at the root: `.zshrc`, `.tmux.conf`, `vimrc`, `wezterm.lua`, and `base_aliases`. Installer scripts (`install-crate.sh`, `install-libraries.sh`, `install-bun.sh`, `install-flutter.sh`) automate tool bootstrapping. Supporting docs are in `docs/` (notably `docs/commit-guideline.md`). The iTerm2 color scheme is stored as `iterm2.itermcolors`.
 
 ## Build, Test, and Development Commands
 There is no single build system; use targeted shell scripts.
-- `./install-crate.sh`: install Rust CLI utilities (e.g., `bat`, `exa`, `hurl`).
+- `./install-crate.sh`: install Rust CLI utilities (e.g., `bat`, `jaq`, `just`).
 - `./install-libraries.sh`: install external CLIs via Homebrew.
 - `./install-bun.sh` / `./install-flutter.sh`: install language/runtime tooling.
 - `vim -c ':call dein#install()' -c ':qa'`: install Vim plugins after linking `vimrc`.
