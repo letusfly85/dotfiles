@@ -48,32 +48,6 @@ config = {
   default_cwd = work_dir,
   -- ベルはトースト通知（下部の on('bell') ハンドラ）だけで扱い、システム警告音は鳴らさない
   audible_bell = 'Disabled',
-  background = {
-    {
-	source = { File = os.getenv("HOME") .. "/work/letusfly85/dotfiles/mars.png" },
-        attachment = "Fixed", -- 画像を固定位置に配置（ウィンドウサイズに応じて見える範囲が変わる）
-        opacity = 0.55, -- 透明度
-        vertical_align = "Middle", -- 垂直方向の画像位置
-        horizontal_align = "Center", -- 水平方向の画像位置
-        horizontal_offset = "0px", -- 水平方向のオフセット
-        repeat_x = "NoRepeat", -- 画像をx方向に繰り返すか
-        repeat_y = "NoRepeat", -- 画像をy方向に繰り返すか
-        height = "100%" -- 高さだけ指定してアスペクト比を維持（球体が歪まない）
-    },
-    {
-      source = {
-       Gradient = {
-         colors = { "#000814", "#000a14" }, -- 黒めで少しだけ青み
-         orientation = {
-           Linear = { angle = -50.0 }, -- グラデーションの方向と角度
-         },
-       },
-     },
-     opacity = 0.45, -- 黒めのオーバーレイ
-     width = "100%", -- 幅
-     height = "100%" -- 高さ
-    }
-  },
   color_schemes = {
     -- Override the builtin Gruvbox Light scheme with our modification.
     ['Gruvbox Light'] = scheme,
@@ -115,20 +89,15 @@ config = {
       "#00FFFF", -- 明るいシアン（アクア）
       "#FFFAF0", -- 明るい白（フローラルホワイト）
     },
+
+    tab_bar = {
+      inactive_tab_edge = "none"
+    },
+    scrollbar_thumb = "rgba(0, 255, 255, 0.35)", -- サイバーシアンの半透明スクロールバー
   },
 
   use_ime = true,
-  window_background_opacity = 0.70,
-  macos_window_background_blur = 40,
-
-  window_background_gradient = {
-    colors = { "#000000", "#0A0A0A", "#1A0F0A", "#2D1B0E", "#4A2C1A" },  
-    orientation = "Vertical",
-    blend = "LinearRgb",
-  },
-  -- window_background_gradient = {
-  --  colors = { "#1b1b25" },
-  -- },
+  -- 背景画像・透過・ぼかし・グラデーションは使わない（再描画のたびに合成が走り、重くなるため）
 
   window_decorations = "RESIZE",
   show_tabs_in_tab_bar = true,
@@ -139,12 +108,6 @@ config = {
   },
   show_new_tab_button_in_tab_bar = false,
   -- show_close_tab_button_in_tabs = false,
-  colors = {
-    tab_bar = {
-      inactive_tab_edge = "none"
-    },
-    scrollbar_thumb = "rgba(0, 255, 255, 0.35)", -- サイバーシアンの半透明スクロールバー
-  },
 
   -- スクロールバーの幅（右パディングで制御）
   window_padding = {
@@ -160,7 +123,7 @@ config = {
   font_size = wezterm.target_triple:find('apple') and 20.0 or 16.0,
 
   -- スクロール性能の改善
-  max_fps = 120,
+  max_fps = 60, -- 画面が 60Hz のため
   scrollback_lines = 10000,
   enable_scroll_bar = true,
 
